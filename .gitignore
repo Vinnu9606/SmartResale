@@ -1,0 +1,28 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Java / Maven
+target/
+*.class
+
+# Node.js
+node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# OS
+Thumbs.db
+.DS_Store

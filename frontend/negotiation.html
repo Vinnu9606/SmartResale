@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartResale | AI Negotiation Assistant</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="index.html">
+            SmartResale
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="prediction.html">Price Prediction</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="deal_scoring.html">Deal Scoring</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="comparison.html">Comparison</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="explainable_ai.html">Explainable AI</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="fraud_detection.html">Fraud Detection</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="negotiation.html">Negotiation</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- MAIN CONTENT -->
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">AI Negotiation Assistant</h1>
+
+        <p class="text-muted">
+            Get a suggested offer and negotiation message
+            using the predicted resale value of a laptop.
+        </p>
+    </div>
+
+
+    <!-- INPUT FORM -->
+    <div class="card shadow-sm border-0 p-4">
+
+        <h4 class="mb-4">Enter Laptop Details</h4>
+
+        <form id="negotiationForm">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Brand</label>
+
+                    <select class="form-select" id="brand" required>
+                        <option value="">Select Brand</option>
+                        <option>Dell</option>
+                        <option>HP</option>
+                        <option>Lenovo</option>
+                        <option>Asus</option>
+                        <option>Acer</option>
+                        <option>Apple</option>
+                    </select>
+                </div>
+
+
+                <div class="col-md-6">
+                    <label class="form-label">Processor</label>
+
+                    <select class="form-select" id="processor" required>
+                        <option value="">Select Processor</option>
+                        <option>Intel i3</option>
+                        <option>Intel i5</option>
+                        <option>Intel i7</option>
+                        <option>Ryzen 5</option>
+                        <option>Ryzen 7</option>
+                        <option>Apple M1</option>
+                        <option>Apple M2</option>
+                    </select>
+                </div>
+
+
+                <div class="col-md-6">
+                    <label class="form-label">RAM</label>
+
+                    <select class="form-select" id="ram" required>
+                        <option value="">Select RAM</option>
+                        <option value="4">4 GB</option>
+                        <option value="8">8 GB</option>
+                        <option value="16">16 GB</option>
+                        <option value="32">32 GB</option>
+                    </select>
+                </div>
+
+
+                <div class="col-md-6">
+                    <label class="form-label">Storage</label>
+
+                    <select class="form-select" id="storage" required>
+                        <option value="">Select Storage</option>
+                        <option value="128">128 GB</option>
+                        <option value="256">256 GB</option>
+                        <option value="512">512 GB</option>
+                        <option value="1024">1 TB</option>
+                        <option value="2048">2 TB</option>
+                    </select>
+                </div>
+
+
+                <div class="col-md-6">
+                    <label class="form-label">Laptop Age (Years)</label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="age"
+                           min="0"
+                           max="15"
+                           step="0.5"
+                           required>
+                </div>
+
+
+                <div class="col-md-6">
+                    <label class="form-label">Condition</label>
+
+                    <select class="form-select" id="condition" required>
+                        <option value="">Select Condition</option>
+                        <option>Excellent</option>
+                        <option>Good</option>
+                        <option>Fair</option>
+                    </select>
+                </div>
+
+
+                <div class="col-md-6">
+                    <label class="form-label">Original Price (₹)</label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="originalPrice"
+                           min="1"
+                           required>
+                </div>
+
+
+                <div class="col-md-6">
+                    <label class="form-label">Seller's Asking Price (₹)</label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="askingPrice"
+                           min="1"
+                           required>
+                </div>
+
+            </div>
+
+
+            <button type="submit"
+                    class="btn btn-primary w-100 mt-4"
+                    id="negotiationBtn">
+
+                Generate Negotiation Strategy
+
+            </button>
+
+        </form>
+
+
+        <!-- LOADING -->
+        <div id="negotiationLoading"
+             class="text-center mt-3 d-none">
+
+            <div class="spinner-border text-primary"></div>
+
+            <p class="text-muted mt-2">
+                Preparing your negotiation strategy...
+            </p>
+
+        </div>
+
+
+        <!-- ERROR -->
+        <div id="negotiationError"
+             class="alert alert-danger mt-3 d-none">
+        </div>
+
+    </div>
+
+
+    <!-- RESULTS -->
+    <div id="negotiationResult" class="mt-5 d-none">
+
+        <div class="card shadow-sm border-0 p-4">
+
+            <h3 class="text-center fw-bold mb-4">
+                Your Negotiation Strategy
+            </h3>
+
+
+            <div class="row g-3 text-center">
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="bg-light rounded p-3 h-100">
+                        <p class="text-muted mb-1">Predicted Resale Value</p>
+                        <h4 id="predictedPrice">₹0</h4>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="bg-light rounded p-3 h-100">
+                        <p class="text-muted mb-1">Opening Offer</p>
+                        <h4 id="openingOffer" class="text-primary">₹0</h4>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="bg-light rounded p-3 h-100">
+                        <p class="text-muted mb-1">Target Price</p>
+                        <h4 id="targetPrice" class="text-success">₹0</h4>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="bg-light rounded p-3 h-100">
+                        <p class="text-muted mb-1">Maximum Suggested Price</p>
+                        <h4 id="maximumPrice" class="text-danger">₹0</h4>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <hr class="my-4">
+
+
+            <h5>Negotiation Advice</h5>
+
+            <p id="negotiationAdvice" class="text-muted"></p>
+
+
+            <h5 class="mt-3">Message to Seller</h5>
+
+            <div class="bg-light rounded p-3">
+                <p id="sellerMessage" class="mb-0"></p>
+            </div>
+
+            <button type="button"
+                    class="btn btn-outline-primary mt-3"
+                    id="copyMessageBtn">
+
+                Copy Negotiation Message
+
+            </button>
+
+
+            <h5 class="mt-4">Negotiation Tips</h5>
+
+            <ul id="negotiationTips" class="text-muted">
+            </ul>
+
+
+            <div class="alert alert-warning mt-3 mb-0">
+                These prices are suggestions based on the model's
+                predicted resale value and simple negotiation rules.
+                Inspect the laptop and verify its condition before buying.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">
+        SmartResale | AI-Powered Laptop Resale Platform
+    </p>
+</footer>
+
+
+<script src="js/negotiation.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>

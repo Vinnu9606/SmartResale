@@ -1,0 +1,22 @@
+
+brand,processor,ram_gb,storage_gb,age_years,condition,original_price,resale_price
+Dell,Intel i5,8,512,2,Good,60000,35000
+HP,Intel i5,8,512,3,Good,58000,30000
+Lenovo,Ryzen 5,16,512,1,Excellent,65000,48000
+Asus,Intel i7,16,1024,2,Excellent,85000,62000
+Acer,Intel i3,8,256,3,Fair,45000,20000
+Apple,Apple M1,8,256,3,Good,92000,55000
+Dell,Intel i7,16,512,1,Excellent,90000,70000
+HP,Ryzen 7,16,1024,2,Good,95000,65000
+Lenovo,Intel i5,8,512,4,Fair,55000,22000
+Asus,Ryzen 5,8,512,2,Good,62000,38000
+Acer,Intel i5,8,512,2,Good,56000,34000
+Apple,Apple M2,16,512,1,Excellent,125000,95000
+Dell,Intel i3,8,256,4,Fair,42000,18000
+HP,Intel i7,16,512,1,Excellent,88000,68000
+Lenovo,Ryzen 5,8,512,3,Good,58000,32000
+Asus,Intel i5,16,512,1,Excellent,72000,55000
+Acer,Intel i3,4,256,4,Fair,38000,14000
+Apple,Apple M1,16,512,2,Good,110000,72000
+Dell,Ryzen 5,16,512,2,Good,70000,45000
+HP,Intel i3,8,256,3,Fair,40000,19000

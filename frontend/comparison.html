@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Comparison | SmartResale</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">SmartResale</a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="prediction.html">Price Prediction</a></li>
+                <li class="nav-item"><a class="nav-link" href="deal_scoring.html">Deal Scoring</a></li>
+                <li class="nav-item"><a class="nav-link active" href="comparison.html">Comparison</a></li>
+                <li class="nav-item"><a class="nav-link" href="explainable_ai.html">Explainable AI</a></li>
+                <li class="nav-item"><a class="nav-link" href="fraud_detection.html">Fraud Detection</a></li>
+                <li class="nav-item"><a class="nav-link" href="negotiation.html">Negotiation</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">AI Laptop Comparison</h1>
+        <p class="text-muted">
+            Compare two used laptops using their specifications and AI resale predictions.
+        </p>
+    </div>
+
+    <form id="comparisonForm">
+
+        <div class="row g-4">
+
+            <!-- LAPTOP A -->
+            <div class="col-lg-6">
+                <div class="card shadow p-4 h-100">
+
+                    <h3 class="text-primary mb-3">First Laptop</h3>
+
+                    <div class="mb-3">
+                        <label class="form-label">Laptop Name / Model</label>
+                        <input type="text" class="form-control"
+                            id="modelA" placeholder="Example: Dell Inspiron 15" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Brand</label>
+                        <select class="form-select" id="brandA" required>
+                            <option value="">Select Brand</option>
+                            <option>Dell</option>
+                            <option>HP</option>
+                            <option>Lenovo</option>
+                            <option>Asus</option>
+                            <option>Acer</option>
+                            <option>Apple</option>
+                            <option>MSI</option>
+                            <option>Samsung</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Processor</label>
+                        <select class="form-select" id="processorA" required>
+                            <option value="">Select Processor</option>
+                            <option>Intel i3</option>
+                            <option>Intel i5</option>
+                            <option>Intel i7</option>
+                            <option>Intel i9</option>
+                            <option>AMD Ryzen 3</option>
+                            <option>AMD Ryzen 5</option>
+                            <option>AMD Ryzen 7</option>
+                            <option>Apple M1</option>
+                            <option>Apple M2</option>
+                            <option>Apple M3</option>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label">RAM (GB)</label>
+                            <select class="form-select" id="ramA" required>
+                                <option value="">RAM</option>
+                                <option value="4">4 GB</option>
+                                <option value="8">8 GB</option>
+                                <option value="16">16 GB</option>
+                                <option value="32">32 GB</option>
+                                <option value="64">64 GB</option>
+                            </select>
+                        </div>
+
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Storage (GB)</label>
+                            <select class="form-select" id="storageA" required>
+                                <option value="">Storage</option>
+                                <option value="128">128 GB</option>
+                                <option value="256">256 GB</option>
+                                <option value="512">512 GB</option>
+                                <option value="1024">1 TB</option>
+                                <option value="2048">2 TB</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Age (Years)</label>
+                        <input type="number" class="form-control"
+                            id="ageA" min="0" max="15" step="0.5" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Condition</label>
+                        <select class="form-select" id="conditionA" required>
+                            <option value="">Select Condition</option>
+                            <option>Excellent</option>
+                            <option>Good</option>
+                            <option>Average</option>
+                            <option>Poor</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Original Price (₹)</label>
+                        <input type="number" class="form-control"
+                            id="originalPriceA" min="1" required>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- LAPTOP B -->
+            <div class="col-lg-6">
+                <div class="card shadow p-4 h-100">
+
+                    <h3 class="text-success mb-3">Second Laptop</h3>
+
+                    <div class="mb-3">
+                        <label class="form-label">Laptop Name / Model</label>
+                        <input type="text" class="form-control"
+                            id="modelB" placeholder="Example: HP Pavilion 15" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Brand</label>
+                        <select class="form-select" id="brandB" required>
+                            <option value="">Select Brand</option>
+                            <option>Dell</option>
+                            <option>HP</option>
+                            <option>Lenovo</option>
+                            <option>Asus</option>
+                            <option>Acer</option>
+                            <option>Apple</option>
+                            <option>MSI</option>
+                            <option>Samsung</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Processor</label>
+                        <select class="form-select" id="processorB" required>
+                            <option value="">Select Processor</option>
+                            <option>Intel i3</option>
+                            <option>Intel i5</option>
+                            <option>Intel i7</option>
+                            <option>Intel i9</option>
+                            <option>AMD Ryzen 3</option>
+                            <option>AMD Ryzen 5</option>
+                            <option>AMD Ryzen 7</option>
+                            <option>Apple M1</option>
+                            <option>Apple M2</option>
+                            <option>Apple M3</option>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label">RAM (GB)</label>
+                            <select class="form-select" id="ramB" required>
+                                <option value="">RAM</option>
+                                <option value="4">4 GB</option>
+                                <option value="8">8 GB</option>
+                                <option value="16">16 GB</option>
+                                <option value="32">32 GB</option>
+                                <option value="64">64 GB</option>
+                            </select>
+                        </div>
+
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Storage (GB)</label>
+                            <select class="form-select" id="storageB" required>
+                                <option value="">Storage</option>
+                                <option value="128">128 GB</option>
+                                <option value="256">256 GB</option>
+                                <option value="512">512 GB</option>
+                                <option value="1024">1 TB</option>
+                                <option value="2048">2 TB</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Age (Years)</label>
+                        <input type="number" class="form-control"
+                            id="ageB" min="0" max="15" step="0.5" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Condition</label>
+                        <select class="form-select" id="conditionB" required>
+                            <option value="">Select Condition</option>
+                            <option>Excellent</option>
+                            <option>Good</option>
+                            <option>Average</option>
+                            <option>Poor</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Original Price (₹)</label>
+                        <input type="number" class="form-control"
+                            id="originalPriceB" min="1" required>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <button type="submit" id="compareBtn"
+            class="btn btn-primary btn-lg w-100 mt-4">
+            Compare Laptops
+        </button>
+
+    </form>
+
+    <div id="comparisonLoading" class="text-center mt-4" hidden>
+        <div class="spinner-border text-primary"></div>
+        <p>AI is comparing both laptops...</p>
+    </div>
+
+    <div id="comparisonResult" class="mt-5" hidden></div>
+
+    <div id="comparisonError" class="alert alert-danger mt-4" hidden></div>
+
+</section>
+
+<footer class="bg-dark text-white text-center py-3">
+    SmartResale – AI-Powered Laptop Resale Platform
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/comparison.js"></script>
+
+</body>
+</html>

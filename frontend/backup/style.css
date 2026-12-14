@@ -1,0 +1,304 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f7f9fc;
+    color: #172033;
+}
+
+.navbar {
+    background: #101b35;
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    font-size: 25px;
+}
+
+.navbar-brand span,
+footer span {
+    color: #38bdf8;
+}
+
+.nav-link {
+    color: #dce5f5 !important;
+    margin-left: 20px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #101b35, #193c68);
+    color: white;
+    padding: 100px 0;
+}
+
+.tagline,
+.section-heading p,
+.about-section > .container > p:first-child {
+    color: #38bdf8;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero-text {
+    color: #cbd5e1;
+    max-width: 550px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn-primary {
+    background: #1685e8;
+    border: none;
+    padding: 13px 25px;
+    font-weight: 600;
+    border-radius: 9px;
+}
+
+.btn-primary:hover {
+    background: #0869c4;
+}
+
+.hero-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 40px 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.laptop-icon {
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+.hero-card h3 {
+    font-weight: 700;
+}
+
+.hero-card p,
+.hero-card small {
+    color: #cbd5e1;
+}
+
+.price {
+    font-size: 38px;
+    color: #38bdf8;
+    font-weight: 800;
+    margin-top: 20px;
+}
+
+.section-padding {
+    padding: 85px 0;
+}
+
+.section-heading h2 {
+    font-size: 35px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.section-heading span {
+    color: #64748b;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    height: 100%;
+    border-radius: 15px;
+    border: 1px solid #e8edf5;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(20, 50, 90, 0.1);
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.feature-card h4 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.feature-card p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+.prediction-section {
+    background: #edf3fa;
+}
+
+.prediction-box {
+    max-width: 750px;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(20, 50, 90, 0.08);
+}
+
+.prediction-box label {
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-control,
+.form-select {
+    min-height: 48px;
+    border-color: #dce4ee;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #1685e8;
+    box-shadow: 0 0 0 3px rgba(22, 133, 232, 0.12);
+}
+
+.result-box {
+    margin-top: 15px;
+    padding: 20px;
+    background: #e8f7ef;
+    color: #166534;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.about-section {
+    background: white;
+}
+
+.about-section h2 {
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.about-text {
+    color: #64748b;
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+}
+
+footer {
+    background: #101b35;
+    color: white;
+    padding: 40px 0;
+}
+
+footer p {
+    color: #cbd5e1;
+    margin-top: 10px;
+}
+
+footer small {
+    color: #94a3b8;
+}
+
+@media(max-width: 768px) {
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .section-padding {
+        padding: 60px 0;
+    }
+
+    .prediction-box {
+        padding: 22px;
+    }
+}
+
+/* =====================================
+   PRODUCT COMPARISON SECTION
+===================================== */
+
+.comparison-section {
+    background: #edf3fa;
+}
+
+.comparison-box {
+    background: white;
+    padding: 30px;
+    height: 100%;
+    border-radius: 18px;
+    border: 1px solid #e8edf5;
+    box-shadow: 0 10px 30px rgba(20, 50, 90, 0.06);
+}
+
+.comparison-box h3 {
+    font-weight: 800;
+}
+
+.comparison-box label {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.comparison-result {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(20, 50, 90, 0.08);
+}
+
+.comparison-result h3 {
+    font-weight: 800;
+}
+
+.comparison-result table {
+    vertical-align: middle;
+}
+
+.recommendation-box {
+    background: #e8f7ef;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.recommendation-box h4 {
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.recommendation-box p {
+    margin-top: 15px;
+}
+
+@media(max-width: 768px) {
+    .comparison-box {
+        padding: 22px;
+    }
+
+    .comparison-result {
+        padding: 15px;
+    }
+}
